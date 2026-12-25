@@ -612,6 +612,21 @@
     function saveRecords() {
       try {
         localStorage.setItem(RECORDS_KEY, JSON.stringify(records));
+              if (typeof SHEET_URL === "string" && SHEET_URL.startsWith("https://script.google.com") && Array.isArray(records) && records.length > 0) {
+        const latest = records[0];
+        fetch(SHEET_URL, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            date: latest.date || "",
+            time: latest.time || "",
+            id: latest.id || "",
+            type: latest.type || "",
+            lang: typeof currentLang !== "undefined" ? currentLang : "ko"
+          })
+        }).catch(err => console.error("Google Sheet sync error:", err));
+      }
       } catch (e) {
         console.error('Failed to save records:', e);
       }
