@@ -12,6 +12,36 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    html, body {
+      min-height: 100dvh;
+      overflow-x: hidden;
+    }
+
+    /* iPhone Safari 가로 모드(높이가 낮고 가로가 긴 화면) 대응 */
+    @media (orientation: landscape) and (max-height: 500px) {
+      body {
+        padding: 6px !important;
+      }
+      .keypad-btn, [class*="key"] {
+        padding-top: 8px !important;
+        padding-bottom: 8px !important;
+        min-height: 40px !important;
+      }
+      button[type="submit"], #clockInBtn, #clockOutBtn, [id*="inBtn"], [id*="outBtn"] {
+        padding-top: 10px !important;
+        padding-bottom: 10px !important;
+        min-height: 44px !important;
+      }
+    }
+
+    /* 세로/소형 모바일 화면 여백 최적화 */
+    @media (max-width: 640px) {
+      body {
+        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+      }
+    }
+  </style>
 
   <script>
     const SHEET_URL = "https://script.google.com/macros/s/AKfycbwrqFkciMCFefOtqxGjEWqV-NwNu6yovvZ7g3QwwM5K174rhQMxEEJM7DzYKswJIC_98g/exec";
