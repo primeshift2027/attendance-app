@@ -15,46 +15,140 @@
   <style>
     html, body {
       min-height: 100dvh;
-      overflow-x: hidden;
+      width: 100%;
+      overflow-x: hidden !important;
       -webkit-text-size-adjust: 100%;
     }
 
-    /* iPhone XS Max 세로 모드 (414x896 기준) */
-    @media (max-width: 430px) and (orientation: portrait) {
+    /* 공통: 어떤 화면에서도 텍스트·박스가 겹치거나 우측으로 잘리지 않게 */
+    header {
+      flex-wrap: wrap !important;
+      gap: 6px !important;
+    }
+
+    /* ===========================
+       1. 세로 모드 (iPhone XS Max 414x896 등)
+       =========================== */
+    @media (max-width: 767px) and (orientation: portrait) {
       body {
-        padding-top: max(8px, env(safe-area-inset-top)) !important;
-        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
-        padding-left: max(10px, env(safe-area-inset-left)) !important;
-        padding-right: max(10px, env(safe-area-inset-right)) !important;
+        height: auto !important;
+        min-height: 100dvh !important;
+        overflow-y: auto !important;
+        padding: 8px max(8px, env(safe-area-inset-right)) max(14px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) !important;
       }
-      .keypad-btn, [class*="key"] {
-        min-height: 46px !important;
-        padding-top: 8px !important;
-        padding-bottom: 8px !important;
+
+      /* 상단 바 요소들을 보기 좋게 줄바꿈 & 정렬 */
+      header {
+        padding: 8px !important;
+        justify-content: space-between !important;
+      }
+      header > * {
+        max-width: 100% !important;
+        flex-shrink: 1 !important;
+      }
+
+      /* 좌/우 2단 레이아웃을 위/아래 1단으로 변경 (키패드가 길쭉해지는 현상 해결) */
+      main,
+      main > div,
+      [class*="grid-cols-12"],
+      [class*="grid-cols-2"] {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 10px !important;
+        height: auto !important;
+      }
+
+      /* 숫자 키패드만 3열 정사각형/직사각형 비율로 유지 */
+      .grid-cols-3,
+      [id*="keypad"],
+      [class*="keypad"] {
+        display: grid !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+      }
+
+      /* 키패드 버튼 높이 고정 */
+      .keypad-btn,
+      [class*="key"],
+      .grid-cols-3 button {
+        height: 52px !important;
+        min-height: 52px !important;
+        padding: 0 !important;
+        font-size: 1.25rem !important;
+      }
+
+      /* 출근/퇴근 버튼이 한 줄에 2개 나란히 보이게 */
+      #clockInBtn, #clockOutBtn,
+      [id*="inBtn"], [id*="outBtn"] {
+        height: 48px !important;
+        min-height: 48px !important;
+        font-size: 1rem !important;
       }
     }
 
-    /* iPhone XS Max 가로 모드 (896x414 기준: 세로 높이가 낮을 때 버튼이 잘리지 않게 압축) */
-    @media (orientation: landscape) and (max-height: 450px) {
-      body {
-        padding-top: max(4px, env(safe-area-inset-top)) !important;
-        padding-bottom: max(6px, env(safe-area-inset-bottom)) !important;
-        padding-left: max(10px, env(safe-area-inset-left)) !important;
-        padding-right: max(10px, env(safe-area-inset-right)) !important;
+    /* ===========================
+       2. 가로 모드 (iPhone XS Max 896x414, Safari 탭바 포함 낮은 높이)
+       =========================== */
+    @media (orientation: landscape) and (max-height: 520px) {
+      html, body {
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        overflow: hidden !important;
+        padding: 4px max(8px, env(safe-area-inset-right)) max(4px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) !important;
       }
-      .keypad-btn, [class*="key"] {
-        min-height: 34px !important;
+
+      /* 상단 바 높이 압축 */
+      header {
+        padding: 4px 8px !important;
+        margin-bottom: 4px !important;
+        min-height: 0 !important;
+        flex-wrap: nowrap !important;
+        gap: 6px !important;
+      }
+      header h1, header span, header button {
+        font-size: 0.78rem !important;
+        white-space: nowrap !important;
+      }
+
+      /* 전체 본문 높이 계산 */
+      main {
+        height: calc(100dvh - 52px) !important;
+        min-height: 0 !important;
+        gap: 8px !important;
+        overflow: hidden !important;
+      }
+
+      /* 사번 입력칸 압축 */
+      input, [id*="display"], [id*="empId"] {
+        height: 36px !important;
+        min-height: 36px !important;
+        padding: 4px 8px !important;
+        font-size: 1rem !important;
+      }
+
+      /* 숫자 키패드 버튼 높이 압축 -> 출근/퇴근 버튼이 한 화면에 다 들어오게 함 */
+      .keypad-btn,
+      [class*="key"],
+      .grid-cols-3 button {
         height: 34px !important;
-        padding-top: 4px !important;
-        padding-bottom: 4px !important;
+        min-height: 34px !important;
+        padding: 0 !important;
         font-size: 0.95rem !important;
       }
-      button[type="submit"], #clockInBtn, #clockOutBtn, [id*="inBtn"], [id*="outBtn"] {
-        min-height: 36px !important;
+
+      /* 출근 / 퇴근 버튼 압축 */
+      #clockInBtn, #clockOutBtn,
+      [id*="inBtn"], [id*="outBtn"],
+      button[type="submit"] {
         height: 36px !important;
-        padding-top: 6px !important;
-        padding-bottom: 6px !important;
-        font-size: 0.9rem !important;
+        min-height: 36px !important;
+        padding: 4px 8px !important;
+        font-size: 0.88rem !important;
+      }
+
+      /* 오른쪽 상단 통계 카드(오늘 출근/퇴근/현재 근무 중) 여백 압축 */
+      [class*="rounded-xl"], [class*="rounded-2xl"] {
+        padding: 8px !important;
       }
     }
   </style>
