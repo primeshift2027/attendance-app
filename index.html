@@ -16,29 +16,45 @@
     html, body {
       min-height: 100dvh;
       overflow-x: hidden;
+      -webkit-text-size-adjust: 100%;
     }
 
-    /* iPhone Safari 가로 모드(높이가 낮고 가로가 긴 화면) 대응 */
-    @media (orientation: landscape) and (max-height: 500px) {
+    /* iPhone XS Max 세로 모드 (414x896 기준) */
+    @media (max-width: 430px) and (orientation: portrait) {
       body {
-        padding: 6px !important;
+        padding-top: max(8px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        padding-left: max(10px, env(safe-area-inset-left)) !important;
+        padding-right: max(10px, env(safe-area-inset-right)) !important;
       }
       .keypad-btn, [class*="key"] {
+        min-height: 46px !important;
         padding-top: 8px !important;
         padding-bottom: 8px !important;
-        min-height: 40px !important;
-      }
-      button[type="submit"], #clockInBtn, #clockOutBtn, [id*="inBtn"], [id*="outBtn"] {
-        padding-top: 10px !important;
-        padding-bottom: 10px !important;
-        min-height: 44px !important;
       }
     }
 
-    /* 세로/소형 모바일 화면 여백 최적화 */
-    @media (max-width: 640px) {
+    /* iPhone XS Max 가로 모드 (896x414 기준: 세로 높이가 낮을 때 버튼이 잘리지 않게 압축) */
+    @media (orientation: landscape) and (max-height: 450px) {
       body {
-        padding-bottom: max(12px, env(safe-area-inset-bottom)) !important;
+        padding-top: max(4px, env(safe-area-inset-top)) !important;
+        padding-bottom: max(6px, env(safe-area-inset-bottom)) !important;
+        padding-left: max(10px, env(safe-area-inset-left)) !important;
+        padding-right: max(10px, env(safe-area-inset-right)) !important;
+      }
+      .keypad-btn, [class*="key"] {
+        min-height: 34px !important;
+        height: 34px !important;
+        padding-top: 4px !important;
+        padding-bottom: 4px !important;
+        font-size: 0.95rem !important;
+      }
+      button[type="submit"], #clockInBtn, #clockOutBtn, [id*="inBtn"], [id*="outBtn"] {
+        min-height: 36px !important;
+        height: 36px !important;
+        padding-top: 6px !important;
+        padding-bottom: 6px !important;
+        font-size: 0.9rem !important;
       }
     }
   </style>
