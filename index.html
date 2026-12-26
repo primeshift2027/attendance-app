@@ -21,8 +21,7 @@
     }
 
     /* ===========================
-       1. 세로 모드 (iPhone XS Max 414x896 등)
-       - 상단 헤더 겹침 해결 + 한 화면에 쏙 들어가게 압축
+       1. 세로 모드 (유지)
        =========================== */
     @media (max-width: 767px) and (orientation: portrait) {
       body {
@@ -32,7 +31,6 @@
         padding: 6px max(8px, env(safe-area-inset-right)) max(12px, env(safe-area-inset-bottom)) max(8px, env(safe-area-inset-left)) !important;
       }
 
-      /* 헤더 높이 고정 해제 → 언어 선택/관리자 버튼이 아래 카드와 안 겹치게 */
       header {
         height: auto !important;
         min-height: 0 !important;
@@ -48,7 +46,6 @@
         flex-shrink: 1 !important;
       }
 
-      /* 좌/우 2단 → 위/아래 1단 */
       main,
       main > div,
       [class*="grid-cols-12"],
@@ -59,7 +56,6 @@
         height: auto !important;
       }
 
-      /* 사번 입력창 & 키패드 압축 */
       input, [id*="display"], [id*="empId"] {
         height: 44px !important;
         min-height: 44px !important;
@@ -83,7 +79,6 @@
         font-size: 1.15rem !important;
       }
 
-      /* 출근 / 퇴근 버튼 */
       #clockInBtn, #clockOutBtn,
       [id*="inBtn"], [id*="outBtn"],
       button[type="submit"] {
@@ -93,31 +88,31 @@
         font-size: 0.98rem !important;
       }
 
-      /* 카드 여백 압축 */
       [class*="rounded-xl"], [class*="rounded-2xl"] {
         padding: 10px !important;
       }
     }
 
     /* ===========================
-       2. 가로 모드 (iPhone XS Max 896x414, Safari 탭바 포함)
-       - 오른쪽 잘림 해결 + 출근/퇴근 버튼이 한 화면에 다 보이게 초압축
+       2. 가로 모드 (우측 잘림 + 아래 출근/퇴근 버튼 잘림 해결)
        =========================== */
     @media (orientation: landscape) and (max-height: 520px) {
       html, body {
-        width: 100vw !important;
-        max-width: 100vw !important;
+        width: 100% !important;
+        max-width: 100% !important;
         height: 100dvh !important;
         max-height: 100dvh !important;
         overflow: hidden !important;
         padding: 2px max(6px, env(safe-area-inset-right)) max(2px, env(safe-area-inset-bottom)) max(6px, env(safe-area-inset-left)) !important;
+        box-sizing: border-box !important;
       }
 
-      /* 상단 바 초슬림 + 오른쪽 잘림 방지 */
+      /* 헤더 가로 폭 100% 안에 압축 */
       header {
         width: 100% !important;
-        height: 36px !important;
-        min-height: 36px !important;
+        max-width: 100% !important;
+        height: 30px !important;
+        min-height: 30px !important;
         padding: 2px 6px !important;
         margin-bottom: 3px !important;
         display: flex !important;
@@ -126,64 +121,70 @@
         flex-wrap: nowrap !important;
         gap: 4px !important;
         overflow: hidden !important;
+        box-sizing: border-box !important;
       }
       header * {
-        font-size: 0.7rem !important;
-        padding-top: 2px !important;
-        padding-bottom: 2px !important;
+        font-size: 0.65rem !important;
+        padding: 1px 4px !important;
         white-space: nowrap !important;
-      }
-
-      /* 본문 전체가 가로 폭 100% 안에 꽉 차도록 (오른쪽 잘림 제거) */
-      main {
-        width: 100% !important;
-        max-width: 100% !important;
-        height: calc(100dvh - 42px) !important;
-        min-height: 0 !important;
-        gap: 6px !important;
-        overflow: hidden !important;
-      }
-      main * {
         min-width: 0 !important;
       }
 
-      /* 모든 카드 안쪽 여백 최소화 */
+      /* 본문 전체가 가로/세로 모두 한 화면에 맞게 */
+      main {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: calc(100dvh - 35px) !important;
+        min-height: 0 !important;
+        gap: 6px !important;
+        overflow: hidden !important;
+        box-sizing: border-box !important;
+      }
+      main * {
+        min-width: 0 !important;
+        box-sizing: border-box !important;
+      }
+
+      /* 카드 패딩 최소화 */
       [class*="rounded-xl"], [class*="rounded-2xl"] {
-        padding: 5px 6px !important;
+        padding: 4px 6px !important;
       }
 
-      /* 사번 입력창 초압축 */
+      /* 사번 입력창 축소 */
       input, [id*="display"], [id*="empId"] {
-        height: 28px !important;
-        min-height: 28px !important;
-        padding: 2px 6px !important;
-        font-size: 0.9rem !important;
-        margin-bottom: 4px !important;
+        height: 24px !important;
+        min-height: 24px !important;
+        padding: 1px 6px !important;
+        font-size: 0.82rem !important;
+        margin-bottom: 3px !important;
       }
 
-      /* 키패드 간격/높이 초압축 */
+      /* 키패드 버튼 높이 축소 (3열 유지, 세로 공간 확보) */
       .grid-cols-3,
       [id*="keypad"],
       [class*="keypad"] {
-        gap: 3px !important;
+        gap: 2px !important;
       }
       .keypad-btn,
       [class*="key"],
       .grid-cols-3 button {
-        height: 26px !important;
-        min-height: 26px !important;
+        height: 22px !important;
+        min-height: 22px !important;
         padding: 0 !important;
-        font-size: 0.85rem !important;
+        font-size: 0.78rem !important;
+        line-height: 1 !important;
       }
 
-      /* 출근 / 퇴근 버튼 초압축 → 화면 안에 확실히 표시 */
+      /* 출근 / 퇴근 버튼이 화면 아래에서 잘리지 않게 배치 */
       #clockInBtn, #clockOutBtn,
       [id*="inBtn"], [id*="outBtn"],
       button[type="submit"] {
-        height: 28px !important;
-        min-height: 28px !important;
+        height: 24px !important;
+        min-height: 24px !important;
         padding: 2px 6px !important;
-        font-size: 0.8rem !important;
+        margin-top: 2px !important;
+        font-size: 0.75rem !important;
+        line-height: 1.1 !important;
       }
     }
   </style>
